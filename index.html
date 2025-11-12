@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universitas Klabat (UNKLAB) - Artikel Interaktif</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #004d40;
+            border-bottom: 3px solid #004d40;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #00796b;
+            margin-top: 25px;
+        }
+        a {
+            color: #00796b;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .button-group {
+            margin-top: 20px;
+            text-align: center;
+        }
+        button {
+            background-color: #ff9800;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #fb8c00;
+        }
+        .map-link-btn {
+            background-color: #4285f4; /* Warna Google */
+            color: white;
+            margin: 15px auto;
+            display: block;
+            width: fit-content;
+        }
+
+        /* Gaya untuk Image Slider */
+        .image-slider-container {
+            margin-top: 20px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            background-color: #eee;
+            position: relative;
+            display: none;
+            overflow: hidden;
+        }
+        .slide-wrapper {
+            display: none;
+        }
+        .slide-wrapper.active {
+            display: block;
+        }
+        .slide {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            vertical-align: middle;
+        }
+        .slider-nav-btn {
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+            user-select: none;
+        }
+        .prev-btn {
+            left: 10px;
+        }
+        .next-btn {
+            right: 10px;
+        }
+        .image-caption {
+            margin-top: 10px;
+            font-style: italic;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🏛️ Universitas Klabat: Pendidikan Kristen Unggul</h1>
+    <p>Universitas Klabat (UNKLAB) adalah institusi pendidikan tinggi swasta yang terletak di **Airmadidi, Minahasa Utara, Sulawesi Utara**. Dikenal sebagai *Bilingual Campus* dengan komitmen pada pengembangan karakter dan nilai-nilai Kristen.</p>
+
+    <h2>⭐ Yayasan Pendiri</h2>
+    <p>UNKLAB didirikan dan dibina di bawah naungan organisasi keagamaan internasional, yaitu **Gereja Masehi Advent Hari Ketujuh (GMAHK)**.</p>
+    <p>GMAHK memiliki jaringan pendidikan global yang menekankan pada pendidikan holistik, yang mencakup pengembangan spiritual, mental, dan fisik mahasiswa.</p>
+    
+    <h2>📜 Sejarah Singkat</h2>
+    <p>UNKLAB didirikan pada tahun **1965** dengan nama awal Perguruan Tinggi Klabat (PTK) dan kemudian ditingkatkan statusnya menjadi Universitas pada tahun **1982**.</p>
+
+    <h2>📍 Lokasi Kampus</h2>
+    <p>Kampus UNKLAB terletak di kawasan perbukitan Airmadidi yang sejuk dan asri. Alamat lengkapnya adalah Jl. Arnold Mononutu, Airmadidi, Minahasa Utara.</p>
+    <a href="https://maps.google.com/maps?q=Universitas+Klabat,+Jl.+Arnold+Mononutu,+Airmadidi" target="_blank">
+        <button class="map-link-btn">Lihat Lokasi di Google Maps</button>
+    </a>
+    
+    <h2>📚 Fakultas Utama</h2>
+    <ul>
+        <li>**<a href="https://feb.unklab.ac.id/" target="_blank">Fakultas Ekonomi dan Bisnis (FEB)</a>** (Klik untuk menuju website resmi FEB)</li>
+        <li>**<a href="https://filkom.unklab.ac.id/" target="_blank">Fakultas Ilmu Komputer (FILKOM)</a>** (Klik untuk menuju website resmi FILKOM)</li>
+        <li>**<a href="https://www.unklab.ac.id/fakultas-keperawatan-2/" target="_blank">Fakultas Ilmu Keperawatan (FKEP)</a>** (Klik untuk menuju website resmi FKEP)</li>
+        <li>**<a href="https://www.unklab.ac.id/fakultas-keguruan-ilmu-pendidikan/" target="_blank">Fakultas Keguruan dan Ilmu Pendidikan (FKIP)</a>** (Klik untuk menuju website resmi FKIP)</li>
+        <li>**<a href="https://www.unklab.ac.id/pascasarjana-magister-manajemen-mm/" target="_blank">Program Pascasarjana (S2) - Magister Manajemen</a>** (Klik untuk menuju website resmi MM)</li>
+    </ul>
+
+    <div class="button-group">
+        <button onclick="toggleSlider()">Tampilkan/Sembunyikan Galeri Kampus</button>
+    </div>
+    
+    <div class="image-slider-container" id="imageSlider">
+        
+        <div class="slide-wrapper active">
+            <img class="slide" src="https://asset-2.tstatic.net/tribunnewswiki/foto/bank/images/unklab1.jpg" alt="Gedung Utama Universitas Klabat">
+        </div>
+        
+        <div class="slide-wrapper">
+            <a href="https://filkom.unklab.ac.id/" target="_blank">
+                <img class="slide" src="https://filkom.unklab.ac.id/wp-content/uploads/2024/12/Untitled-design.png" alt="Informasi Fakultas Ilmu Komputer UNKLAB">
+            </a>
+        </div>
+        
+        <button class="slider-nav-btn prev-btn" onclick="changeSlide(-1)">❮ Sebelumnya</button>
+        <button class="slider-nav-btn next-btn" onclick="changeSlide(1)">Berikutnya ❯</button>
+
+        <p class="image-caption" id="caption"></p>
+    </div>
+
+</div>
+
+<script>
+    let slideIndex = 0;
+    const slides = document.getElementsByClassName("slide-wrapper");
+    const captionText = document.getElementById("caption");
+    const captions = [
+        "Gambar 1: Gedung utama Universitas Klabat yang megah.",
+        "Gambar 2: Banner informasi Fakultas Ilmu Komputer UNKLAB. (Klik gambar ini untuk ke website FILKOM)"
+    ];
+
+    function showSlides(n) {
+        if (n >= slides.length) { slideIndex = 0; }
+        if (n < 0) { slideIndex = slides.length - 1; }
+
+        for (let i = 0; i < slides.length; i++) {
+            slides[i].classList.remove("active");
+        }
+        slides[slideIndex].classList.add("active");
+        captionText.innerHTML = captions[slideIndex];
+    }
+
+    function changeSlide(n) {
+        showSlides(slideIndex += n);
+    }
+
+    function toggleSlider() {
+        const slider = document.getElementById('imageSlider');
+        if (slider.style.display === 'none' || slider.style.display === '') {
+            slider.style.display = 'block';
+            showSlides(slideIndex);
+        } else {
+            slider.style.display = 'none';
+        }
+    }
+</script>
+
+</body>
+</html>
